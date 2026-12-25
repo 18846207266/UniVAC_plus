@@ -1,0 +1,88 @@
+<svg viewBox="0 0 680 652" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>修订版：含切线刚度判据与可学习神经信念推断的研究方法流程</title>
+<desc>离线层按切线刚度判据物理定义标注失效标签；训练层增加独立的切线刚度判据特征层，并把 UKF 信念跟踪换成端到端联合训练的生成模型与摊销式神经推断网络；在线层保留 ACT 作 Phase 1，新增机会约束 QP、残差与安全屏蔽；评测层增加判据与风险概率的一致性检查。</desc>
+<style>
+  .th { font-family: "Microsoft YaHei", "SimHei", sans-serif; font-size: 14px; font-weight: 500; }
+  .ts { font-family: "Microsoft YaHei", "SimHei", sans-serif; font-size: 12px; font-weight: 400; }
+</style>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="652" fill="#FFFFFF"/>
+
+<rect x="40" y="40" width="88" height="44" rx="8" fill="#F1EFE8" stroke="#D3D1C7" stroke-width="0.5"/>
+<text class="ts" x="84" y="62" text-anchor="middle" dominant-baseline="central" fill="#5F5E5A">离线</text>
+<rect x="40" y="106" width="88" height="176" rx="8" fill="#F1EFE8" stroke="#D3D1C7" stroke-width="0.5"/>
+<text class="ts" x="84" y="194" text-anchor="middle" dominant-baseline="central" fill="#5F5E5A">训练</text>
+<rect x="40" y="304" width="88" height="242" rx="8" fill="#F1EFE8" stroke="#D3D1C7" stroke-width="0.5"/>
+<text class="ts" x="84" y="425" text-anchor="middle" dominant-baseline="central" fill="#5F5E5A">在线</text>
+<rect x="40" y="568" width="88" height="44" rx="8" fill="#F1EFE8" stroke="#D3D1C7" stroke-width="0.5"/>
+<text class="ts" x="84" y="590" text-anchor="middle" dominant-baseline="central" fill="#5F5E5A">评测</text>
+
+<rect x="140" y="40" width="390" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="th" x="335" y="56" text-anchor="middle" dominant-baseline="central" fill="#085041">材料随机化 + 三类失效标签</text>
+<text class="ts" x="335" y="74" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">按切线刚度判据物理定义 · IPC ground truth</text>
+<rect x="548" y="50" width="84" height="24" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="ts" x="590" y="62" text-anchor="middle" dominant-baseline="central" fill="#085041">创新点 ③</text>
+
+<rect x="140" y="106" width="390" height="44" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+<text class="th" x="335" y="122" text-anchor="middle" dominant-baseline="central" fill="#444441">UniVTAC Encoder 接触通路</text>
+<text class="ts" x="335" y="140" text-anchor="middle" dominant-baseline="central" fill="#5F5E5A">D / M / 力 / 接触面积（权重冻结）</text>
+<rect x="548" y="116" width="84" height="24" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+<text class="ts" x="590" y="128" text-anchor="middle" dominant-baseline="central" fill="#444441">原平台保留</text>
+
+<rect x="140" y="172" width="390" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="th" x="335" y="188" text-anchor="middle" dominant-baseline="central" fill="#085041">切线刚度判据特征层（新增）</text>
+<text class="ts" x="335" y="206" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">κ=ΔF_n/Δx_n · η=κ/max κ · ρ_jam · ζ_slip</text>
+<rect x="548" y="182" width="84" height="24" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="ts" x="590" y="194" text-anchor="middle" dominant-baseline="central" fill="#085041">创新点 ①</text>
+
+<rect x="140" y="238" width="390" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="th" x="335" y="254" text-anchor="middle" dominant-baseline="central" fill="#085041">端到端可学习信念世界模型</text>
+<text class="ts" x="335" y="272" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">p_θ 转移 · q_φ 摊销推断 · r_θ 风险头 · ELBO</text>
+<rect x="548" y="248" width="84" height="24" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="ts" x="590" y="260" text-anchor="middle" dominant-baseline="central" fill="#085041">创新点 ①</text>
+
+<rect x="140" y="304" width="390" height="44" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+<text class="th" x="335" y="320" text-anchor="middle" dominant-baseline="central" fill="#444441">Phase 1：ACT 主策略（原 UniVTAC 保留）</text>
+<text class="ts" x="335" y="338" text-anchor="middle" dominant-baseline="central" fill="#5F5E5A">50 步关节动作块 · 低频粗规划</text>
+<rect x="548" y="314" width="84" height="24" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+<text class="ts" x="590" y="326" text-anchor="middle" dominant-baseline="central" fill="#444441">原平台保留</text>
+
+<rect x="140" y="370" width="390" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="th" x="335" y="386" text-anchor="middle" dominant-baseline="central" fill="#085041">Phase 2：信念空间 chance-QP（OSQP）</text>
+<text class="ts" x="335" y="404" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">Pr(失效) ≤ δ → 显式解出 c*, g*</text>
+<rect x="548" y="380" width="84" height="24" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="ts" x="590" y="392" text-anchor="middle" dominant-baseline="central" fill="#085041">创新点 ②</text>
+
+<rect x="140" y="436" width="390" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="th" x="335" y="452" text-anchor="middle" dominant-baseline="central" fill="#085041">Phase 2：残差策略 + 安全屏蔽</text>
+<text class="ts" x="335" y="470" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">BC + DAgger · 风险超阈值回退纯 MPC</text>
+<rect x="548" y="446" width="84" height="24" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="ts" x="590" y="458" text-anchor="middle" dominant-baseline="central" fill="#085041">创新点 ②</text>
+
+<rect x="140" y="502" width="390" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="th" x="335" y="518" text-anchor="middle" dominant-baseline="central" fill="#085041">Phase 3：执行层映射 → UniVTAC 原语</text>
+<text class="ts" x="335" y="536" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">c → 深度/速度 · g → 切向/夹持</text>
+<rect x="548" y="512" width="84" height="24" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="ts" x="590" y="524" text-anchor="middle" dominant-baseline="central" fill="#085041">创新点 ②</text>
+
+<rect x="140" y="568" width="390" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="th" x="335" y="584" text-anchor="middle" dominant-baseline="central" fill="#085041">四维安全评测 + OOD 样本回流</text>
+<text class="ts" x="335" y="602" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">η_t 与 p_yield 同图 · q_φ vs UKF vs PF</text>
+<rect x="548" y="578" width="84" height="24" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="ts" x="590" y="590" text-anchor="middle" dominant-baseline="central" fill="#085041">创新点 ③</text>
+
+<path d="M335 84 L335 106" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M335 150 L335 172" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M335 216 L335 238" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M335 282 L335 304" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M335 348 L335 370" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M335 414 L335 436" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M335 480 L335 502" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M335 546 L335 568" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<text class="ts" x="40" y="632" dominant-baseline="central" fill="#5F5E5A">绿色 = 新增/改进　灰色 = 原平台保留　闭环：新观测→q_φ；OOD 失败样本回流</text>
+</svg>
